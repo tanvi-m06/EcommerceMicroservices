@@ -1,0 +1,13 @@
+services:
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "5001:5001"
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "5000:5000"
+    depends_on:
+      - inventory-service
